@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2b8cee;
+  --color-background-light: #f6f7f8;
+  --color-background-dark: #101922;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+  /* Override default radius */
+  --radius: 1rem;
+}
+
+/* Add custom styles from the design reference */
+@layer utilities {
+    .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .mesh-gradient {
+        background-color: #f6f7f8;
+        background-image:
+            radial-gradient(at 0% 0%, rgba(43, 140, 238, 0.1) 0px, transparent 50%),
+            radial-gradient(at 100% 100%, rgba(43, 140, 238, 0.05) 0px, transparent 50%);
+    }
+    .soft-shadow {
+        box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.05);
+    }
+    .record-pulse:hover {
+        transform: scale(1.02);
+        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .waveform-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 200px;
+    }
+    .wave-bar {
+        width: 4px;
+        border-radius: 9999px;
+        background: linear-gradient(to top, #2b8cee, #a855f7);
+    }
+}
